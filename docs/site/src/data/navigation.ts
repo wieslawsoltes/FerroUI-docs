@@ -300,32 +300,53 @@ const memoryTopics: TopicGroup = {
   ],
 };
 
+const dotnetShimsTopics: TopicGroup = {
+  id: 'dotnet-shims',
+  pillar: 'tools-reference',
+  title: '.NET 11 Avalonia & SkiaSharp shims',
+  description: '100% API- and binary-compatible Avalonia 12.2.1 and SkiaSharp v3/v4 + Graphite NuGet packages powered by FerroUI.',
+  items: [
+    ['Overview & quickstart', 'dotnet/overview'],
+    ['Architecture & shared-memory C ABI', 'dotnet/architecture'],
+    ['Avalonia 12.2.1 shim, backends & crates', 'dotnet/avalonia-shim'],
+    ['SkiaSharp v3/v4 & Skia Graphite shim', 'dotnet/skiasharp-shim'],
+    ['NuGet packages & multi-platform native packaging', 'dotnet/packages-and-native'],
+    ['Benchmarks, compatibility & verification', 'dotnet/benchmarks-and-verification'],
+  ],
+};
+
 export function topicsFor(version: string): TopicGroup[] {
   if (version !== 'next') return sharedTopics;
-  return sharedTopics.flatMap((group) => (group.id === 'concepts' ? [group, memoryTopics] : [group])).map((group) => {
-    if (group.id === 'rendering') {
-      return {
-        ...group,
-        description: 'Choose a renderer: Skia, Vello, ProGPU, Quartz, or Direct2D.',
-        items: [
-          ['Choose a renderer', 'rendering/overview'],
-          ['Skia', 'rendering/skia'],
-          ['Vello', 'rendering/vello'],
-          ['ProGPU', 'rendering/progpu'],
-          ['Quartz', 'rendering/quartz'],
-          ['Direct2D', 'rendering/direct2d'],
-        ],
-      };
-    }
-    if (group.id === 'interop') {
-      return {
-        ...group,
-        description: 'Use FerroUI from C and other languages through its C ABI, or embed views in a host window or Flutter app.',
-        items: [...group.items, ['Host-driven loop & embedding', 'interop/embedding']],
-      };
-    }
-    return group;
-  });
+  return sharedTopics
+    .flatMap((group) => {
+      if (group.id === 'concepts') return [group, memoryTopics];
+      if (group.id === 'interop') return [group, dotnetShimsTopics];
+      return [group];
+    })
+    .map((group) => {
+      if (group.id === 'rendering') {
+        return {
+          ...group,
+          description: 'Choose a renderer: Skia, Vello, ProGPU, Quartz, or Direct2D.',
+          items: [
+            ['Choose a renderer', 'rendering/overview'],
+            ['Skia', 'rendering/skia'],
+            ['Vello', 'rendering/vello'],
+            ['ProGPU', 'rendering/progpu'],
+            ['Quartz', 'rendering/quartz'],
+            ['Direct2D', 'rendering/direct2d'],
+          ],
+        };
+      }
+      if (group.id === 'interop') {
+        return {
+          ...group,
+          description: 'Use FerroUI from C and other languages through its C ABI, or embed views in a host window or Flutter app.',
+          items: [...group.items, ['Host-driven loop & embedding', 'interop/embedding']],
+        };
+      }
+      return group;
+    });
 }
 
 export const primaryNav: Array<{ label: string; slug: string; match: string[] }> = [
@@ -333,7 +354,7 @@ export const primaryNav: Array<{ label: string; slug: string; match: string[] }>
   { label: 'Guides', slug: 'topics', match: ['topics', 'concepts', 'memory', 'declarative', 'xaml', 'guides', 'reactive', 'theming', 'text', 'behaviors', 'localization', 'accessibility', 'tools', 'performance', 'releases', 'reference'] },
   { label: 'Controls', slug: 'controls', match: ['controls', 'catalog'] },
   { label: 'Rendering', slug: 'rendering/overview', match: ['rendering', 'platforms'] },
-  { label: 'Interop', slug: 'interop/c-abi', match: ['interop'] },
+  { label: 'Interop', slug: 'interop/c-abi', match: ['interop', 'dotnet'] },
   { label: 'Playground', slug: 'start/playground', match: ['start/playground'] },
   { label: 'API', slug: 'api', match: ['api'] },
 ];

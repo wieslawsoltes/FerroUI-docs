@@ -57,3 +57,5 @@ Dropping is enough for almost everything. Call a release method in these cases:
 - `WriteableBitmap::lock`: dispose the framebuffer to commit the pixels.
 - Caches you own: clear or bound them.
 - Media and camera sessions you created: `MediaPlayer::stop` or `clear_source`, `CameraSession::stop`, when they should stop before their owner is dropped.
+
+If you are migrating an existing `.NET` application and want to stay in C# on `.NET 11` while running on FerroUI's native engine, see [.NET 11 Avalonia & SkiaSharp shims]({{BASE}}/dotnet/overview/).

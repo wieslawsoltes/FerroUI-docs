@@ -112,7 +112,7 @@ dotnet publish -c Release -r osx-arm64 \
   -p:FerroStaticNativeLibrary=/path/to/libferroui_capi.a
 ```
 
-`FerroUI.Bindings.targets` automatically passes `-liconv` on macOS and `-ldl`, `-lpthread`, `-lm` on Linux when `FerroStaticNativeLibrary` is set; supply additional platform frameworks via `-p:FerroStaticLinkerArgs="..."`. For C# host-driven loops and `.NET` mobile CoreCLR hosting (`FerroHost` / `FerroView`), see [Host-driven loop, embedding, and markup]({{BASE}}/interop/embedding/#host-ferroui-in-c-and-net-coreclr-hosts).
+`FerroUI.Bindings.targets` automatically passes `-liconv` on macOS and `-ldl`, `-lpthread`, `-lm` on Linux when `FerroStaticNativeLibrary` is set; supply additional platform frameworks via `-p:FerroStaticLinkerArgs="..."`. For C# host-driven loops and `.NET` mobile CoreCLR hosting (`FerroHost` / `FerroView`), see [Host-driven loop, embedding, and markup]({{BASE}}/interop/embedding/#host-ferroui-in-c-and-net-coreclr-hosts). For drop-in binary-compatible Avalonia `12.2.1` and dual-track SkiaSharp v3/v4 + Graphite `.NET 11` NuGet shims (`FerroUI.Avalonia.*` and `FerroUI.SkiaSharp`), see [.NET 11 Avalonia & SkiaSharp shims]({{BASE}}/dotnet/overview/).
 :::
 
 ## Controls written in your language

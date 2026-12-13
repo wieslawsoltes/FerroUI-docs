@@ -110,4 +110,5 @@ Measured on Apple silicon (`cargo bench -p ferroui-capi --no-default-features --
 - [Using FerroUI from other languages]({{BASE}}/interop/languages/) — generated bindings for eight languages and calling conventions.
 - [C ABI custom controls, Osprey, and shipping]({{BASE}}/interop/custom-controls/) — writing custom controls in C, Osprey bindings, and minimal static or single-app libraries.
 - [Host-driven loop, embedding, and markup]({{BASE}}/interop/embedding/) — embedding FerroUI inside host windows, Flutter, or another event loop, and loading XAML at run time.
+- [.NET 11 Avalonia & SkiaSharp shims]({{BASE}}/dotnet/overview/) — 100% API- and binary-compatible NuGet drop-ins (`FerroUI.Avalonia.*` and `FerroUI.SkiaSharp` v3/v4 + Skia Graphite) over FerroUI's shared-memory C ABI.
 - The [C ABI reference](https://github.com/wieslawsoltes/FerroUI/blob/{{COMMIT}}/docs/c-abi.md) of the FerroUI repository: every function, the statuses, callbacks, frames, signals, controls written in other languages, and performance.
