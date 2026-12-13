@@ -29,8 +29,12 @@ Identical C# Avalonia application executed head-to-head on **Xvfb 1280×820×24 
 
 | Scene | Metric | Original Avalonia + Official `SkiaSharp` | `FerroUI.Avalonia` + `FerroUI.SkiaSharp` (Ring v2) | Improvement |
 | --- | --- | ---: | ---: | --- |
-| **Cranpose Skia Gauntlet** | Throughput (FPS) | `38.68 FPS` | **`52.89 FPS`** | **1.37× faster** |
-| **Cranpose Skia Patchwork** | Throughput (FPS) | `29.15 FPS` | **`39.81 FPS`** | **1.37× faster** |
+| **Cranpose Skia Gauntlet** | Sustained FPS | `38.51 FPS` | **`52.89 FPS`** | **1.37× faster (+37.3%)** |
+| | Mean / P95 frame time | `25.97 / 46.84 ms` | **`18.91 / 23.25 ms`** | **-27.2% mean, 2.01× P95** |
+| | Time to first frame (TTFF) | `450.86 ms` | **`208.92 ms`** | **2.16× faster** |
+| **Cranpose Skia Patchwork** | Sustained FPS | `29.06 FPS` | **`39.81 FPS`** | **1.37× faster (+37.0%)** |
+| | Mean / P95 frame time | `34.41 / 44.68 ms` | **`25.12 / 29.68 ms`** | **-27.0% mean, -33.6% P95** |
+| | Time to first frame (TTFF) | `440.59 ms` | **`212.85 ms`** | **2.07× faster** |
 
 ## SkiaSharp v3 & v4 head-to-head micro & recording benchmarks (19 / 19 wins)
 
