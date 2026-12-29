@@ -25,7 +25,7 @@ The declarative Rust layer (`ferroui-view`: builders, `rsx!`, signals, component
 
 ## Tracking and differences
 
-What follows a source is tracked against it in the FerroUI repository: the state per member, the test suites per project, what is not carried over, and every place where FerroUI differs and why. The [Origins section of the FerroUI README](https://github.com/wieslawsoltes/FerroUI/blob/main/README.md#origins) summarises that tracking and links to each record.
+What follows a source is tracked against it in the FerroUI repository: the state per member in [TRACKING.md](https://github.com/wieslawsoltes/FerroUI/blob/{{COMMIT}}/docs/porting/TRACKING.md), the test suites per project in [TESTS.md](https://github.com/wieslawsoltes/FerroUI/blob/{{COMMIT}}/docs/porting/TESTS.md), what is not carried over in [REMAINING.md](https://github.com/wieslawsoltes/FerroUI/blob/{{COMMIT}}/docs/porting/REMAINING.md), and differences in [DEVIATIONS.md](https://github.com/wieslawsoltes/FerroUI/blob/{{COMMIT}}/docs/porting/DEVIATIONS.md).
 
 ## Licences and attribution
 
